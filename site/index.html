@@ -299,7 +299,7 @@ section{padding:84px 0}
       <p>选择适合你的平台，免费下载安装</p>
     </div>
     <div class="download-grid">
-      <a class="dl-card primary" href="https://ghfast.top/https://github.com/chuzifeng/smurfs-canvas/releases/download/v1.9.11/smurfs-canvas-v1.9.11.exe" target="_blank" rel="noopener">
+      <a class="dl-card primary" id="dlWindows" href="https://ghfast.top/https://github.com/chuzifeng/smurfs-canvas/releases/download/v1.9.11/smurfs-canvas-v1.9.11.exe" target="_blank" rel="noopener">
         <span class="dl-icon">⊞</span>
         <strong>Windows</strong>
         <span class="dl-sub">x64 · 安装包</span>
@@ -318,7 +318,7 @@ section{padding:84px 0}
         <span class="dl-btn">敬请期待</span>
       </div>
     </div>
-    <p class="download-tip">当前版本 v1.9.11 · 已内置 ghfast 国内加速，点击即可高速下载</p>
+    <p class="download-tip" id="dlVersionTip">当前版本 v1.9.11 · 已内置 ghfast 国内加速，点击即可高速下载 · 始终为最新版</p>
   </div>
 </section>
 </main>
@@ -339,6 +339,25 @@ section{padding:84px 0}
   const toggle = document.getElementById('navToggle');
   const links = document.getElementById('navLinks');
   toggle && toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+  // 下载始终指向 GitHub 最新版本（Release API 动态读取；失败则保留下方静态兜底链接）
+  (function(){
+    var api='https://api.github.com/repos/chuzifeng/smurfs-canvas/releases/latest';
+    fetch(api,{headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(d){
+        var tag=d.tag_name||'';
+        var asset=(d.assets||[]).find(function(a){ return /\.exe$/i.test(a.name); });
+        if(!tag||!asset) return;
+        var ver=tag.replace(/^v/,'');
+        var dl='https://ghfast.top/https://github.com/chuzifeng/smurfs-canvas/releases/download/'+tag+'/'+asset.name;
+        var btn=document.getElementById('dlWindows');
+        if(btn) btn.href=dl;
+        var tip=document.getElementById('dlVersionTip');
+        if(tip) tip.innerHTML='当前版本 v'+ver+' · 已内置 ghfast 国内加速，点击即可高速下载 · 始终为最新版';
+      })
+      .catch(function(){ /* 接口失败时保留静态兜底链接 */ });
+  })();
 </script>
 </body>
 </html>
