@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- BUG 反馈页占位：网站正在建设 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="蓝精灵画布 · 页面正在建设中">
+<title>网站正在建设 · 蓝精灵画布</title>
+<style>
+:root{
+  --bg:#0a0d18; --card:#151b2f; --fg:#f2f5ff; --muted:#9aa4c4;
+  --line:rgba(140,160,220,.14); --blue:#5b8cff; --purple:#9b6bff; --cyan:#31d8e8;
+  --grad:linear-gradient(120deg,#5b8cff 0%,#9b6bff 55%,#31d8e8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--fg); line-height:1.7; -webkit-font-smoothing:antialiased;
+  min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(680px 380px at 18% 14%,rgba(91,140,255,.18),transparent 70%),
+    radial-gradient(600px 400px at 82% 10%,rgba(155,107,255,.16),transparent 70%),
+    radial-gradient(500px 300px at 55% 45%,rgba(49,216,232,.07),transparent 70%);
+}
+.header{position:sticky;top:0;z-index:50;background:rgba(10,13,24,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.3px}
+.brand-mark{
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:9px;
+  border-radius:9px;background:var(--grad);color:#fff;font-size:17px;vertical-align:middle;
+}
+.back{color:var(--muted);font-size:14px;border:1px solid var(--line);padding:7px 14px;border-radius:9px;transition:.15s}
+.back:hover{color:var(--fg);border-color:var(--blue)}
+main{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
+.panel{max-width:560px;width:100%}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(91,140,255,.08);color:var(--muted);
+  font-size:13px;letter-spacing:.5px;margin-bottom:28px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.art{width:132px;height:132px;margin:0 auto 30px;position:relative}
+.art .ring{position:absolute;inset:0;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin 3.2s linear infinite}
+.art .ring.two{inset:18px;border-top-color:transparent;border-bottom-color:var(--purple);animation-duration:4.6s;animation-direction:reverse}
+.art .core{position:absolute;inset:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 0 40px rgba(155,107,255,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:38px;font-weight:800;letter-spacing:.5px;margin-bottom:14px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{color:var(--muted);font-size:16px;margin-bottom:34px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;padding:11px 24px;border-radius:10px;
+  font-weight:600;font-size:15px;transition:.15s;border:1px solid var(--line);
+}
+.btn.primary{background:var(--grad);color:#fff;border:none}
+.btn.primary:hover{opacity:.9;transform:translateY(-1px)}
+.hint{margin-top:26px;color:var(--muted);font-size:13px}
+.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:600px){h1{font-size:29px}.header-inner{height:60px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="brand"><span class="brand-mark">✦</span>蓝精灵画布</div>
+    <a class="back" href="index.html">← 返回首页</a>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="badge"><span class="dot"></span> 子风工作室 · 蓝精灵画布</div>
+    <div class="art">
+      <div class="ring"></div>
+      <div class="ring two"></div>
+      <div class="core">✦</div>
+    </div>
+    <h1>网站正在建设</h1>
+    <p class="desc">这个页面还在搭建中，很快就会和大家见面。<br>感谢你的耐心等待 ✨</p>
+    <a class="btn primary" href="index.html">返回官网首页</a>
+    <p class="hint">如需帮助，请查看官网的<a href="manual.html" style="color:var(--blue);margin:0 4px">使用教程</a></p>
+  </div>
+</main>
+
+<footer class="footer">© 2026 子风工作室 · 蓝精灵画布</footer>
+</body>
+</html>
