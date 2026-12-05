@@ -130,6 +130,9 @@ section{padding:84px 0}
 .dl-card.soon{opacity:.62}
 .dl-card.soon .dl-btn{background:rgba(255,255,255,.07);color:var(--muted)}
 .download-tip{margin-top:26px;font-size:13px;color:var(--muted)}
+.dl-sources{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;max-width:340px}
+.dl-sources .dl-btn{margin-top:0;padding:9px 14px;font-size:13px}
+.dl-sources .dl-btn.alt{background:rgba(255,255,255,.09);color:#dbe4ff;border:1px solid rgba(91,140,255,.28)}
 .download-tip code{background:rgba(91,140,255,.14);padding:2px 8px;border-radius:5px;color:#bcd0ff;font-size:12px}
 
 /* 页脚 */
@@ -299,14 +302,17 @@ section{padding:84px 0}
       <p>选择适合你的平台，下载安装</p>
     </div>
     <div class="download-grid">
-      <a class="dl-card primary" id="dlWindows" href="https://github.com/chuzifeng/smurfs-canvas/releases/latest" target="_blank" rel="noopener">
+      <div class="dl-card primary">
         <span class="dl-icon">⊞</span>
         <strong>Windows</strong>
-        <span class="dl-sub">x64 · 安装包</span>
-        <span class="dl-btn">下载 .exe</span>
-      </a>
+        <span class="dl-sub">x64 · 安装包 · 多源任选</span>
+        <div class="dl-sources" id="dlSources">
+          <a class="dl-btn" id="dlWindows" href="https://github.com/chuzifeng/smurfs-canvas/releases/latest" target="_blank" rel="noopener">下载 .exe</a>
+        </div>
+      </div>
     </div>
-    <p class="download-tip" id="dlVersionTip">正在获取最新版本… · 已内置 ghfast 国内加速 · 始终为最新版</p>
+    <p class="download-tip" id="dlVersionTip">正在获取最新版本…</p>
+    <p class="download-tip" style="margin-top:10px">某个源打不开或太慢？换其他源试试：</p>
   </div>
 </section>
 </main>
@@ -337,11 +343,19 @@ section{padding:84px 0}
         var asset=(d.assets||[]).find(function(a){ return /\.exe$/i.test(a.name); });
         if(!tag||!asset) return;
         var ver=tag.replace(/^v/,'');
-        var dl='https://ghfast.top/https://github.com/chuzifeng/smurfs-canvas/releases/download/'+tag+'/'+asset.name;
-        var btn=document.getElementById('dlWindows');
-        if(btn) btn.href=dl;
+        var gh='https://github.com/chuzifeng/smurfs-canvas/releases/download/'+tag+'/'+asset.name;
+        var srcs=[
+          {n:'GitHub 直链',u:gh,a:false},
+          {n:'gh-proxy 备用',u:'https://gh-proxy.com/'+gh,a:true},
+          {n:'ghfast 加速',u:'https://ghfast.top/'+gh,a:true},
+          {n:'Release 页',u:'https://github.com/chuzifeng/smurfs-canvas/releases/tag/'+tag,a:true}
+        ];
+        var box=document.getElementById('dlSources');
+        if(box) box.innerHTML=srcs.map(function(s){
+          return '<a class="dl-btn'+(s.a?' alt':'')+'" href="'+s.u+'" target="_blank" rel="noopener">'+s.n+'</a>';
+        }).join('');
         var tip=document.getElementById('dlVersionTip');
-        if(tip) tip.innerHTML='当前版本 v'+ver+' · 已内置 ghfast 国内加速，点击即可高速下载 · 始终为最新版';
+        if(tip) tip.innerHTML='当前版本 v'+ver+' · 4 个下载源任选，打不开就换下一个 · 始终为最新版';
       })
       .catch(function(){ /* 接口失败时保留静态兜底链接 */ });
   })();
