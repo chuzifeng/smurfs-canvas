@@ -307,7 +307,7 @@ section{padding:84px 0}
         <strong>Windows</strong>
         <span class="dl-sub">x64 · 安装包 · 多源任选</span>
         <div class="dl-sources" id="dlSources">
-          <a class="dl-btn" id="dlWindows" href="https://github.com/chuzifeng/smurfs-canvas/releases/latest" target="_blank" rel="noopener">下载 .exe</a>
+          <a class="dl-btn" id="dlWindows" href="https://github.com/chuzifeng/smurfs-canvas/releases/latest" target="_blank" rel="noopener">主站下载</a>
         </div>
       </div>
     </div>
@@ -345,17 +345,16 @@ section{padding:84px 0}
         var ver=tag.replace(/^v/,'');
         var gh='https://github.com/chuzifeng/smurfs-canvas/releases/download/'+tag+'/'+asset.name;
         var srcs=[
-          {n:'GitHub 直链',u:gh,a:false},
-          {n:'v4 加速备用',u:'https://v4.gh-proxy.org/'+gh,a:true},
-          {n:'ghfast 加速',u:'https://ghfast.top/'+gh,a:true},
-          {n:'Release 页',u:'https://github.com/chuzifeng/smurfs-canvas/releases/tag/'+tag,a:true}
+          {n:'主站下载',u:'https://v4.gh-proxy.org/'+gh,a:false},
+          {n:'备用地址1',u:'https://ghfast.top/'+gh,a:true},
+          {n:'备用地址2',u:gh,a:true}
         ];
         var box=document.getElementById('dlSources');
         if(box) box.innerHTML=srcs.map(function(s){
           return '<a class="dl-btn'+(s.a?' alt':'')+'" href="'+s.u+'" target="_blank" rel="noopener">'+s.n+'</a>';
         }).join('');
         var tip=document.getElementById('dlVersionTip');
-        if(tip) tip.innerHTML='当前版本 v'+ver+' · 4 个下载源任选，打不开就换下一个 · 始终为最新版';
+        if(tip) tip.innerHTML='当前版本 v'+ver+' · 主站下载 + 2 个备用地址，打不开就换下一个 · 始终为最新版';
       })
       .catch(function(){ /* 接口失败时保留静态兜底链接 */ });
   })();
