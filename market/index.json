@@ -1,6 +1,6 @@
 {
   "version": "1.5",
-  "updatedAt": "2026-12-12T13:06:57+08:00",
+  "updatedAt": "2026-12-12T13:13:09+08:00",
   "plugins": [
     {
       "type": "node",
@@ -204,7 +204,7 @@
       "type": "skill",
       "name": "canvas",
       "displayName": "canvas",
-      "version": "1.5",
+      "version": "1.6",
       "author": "CZFCanvas",
       "description": "蓝精灵画布操作手册。使用画布工具创建、切换和重命名画布，添加、移动、重命名、连接和删除节点，自动整理整幅画布、调整视口，以及调用节点注册的函数。用户要求操作当前画布或搭建节点流程时使用。",
       "category": "技能",
