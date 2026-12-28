@@ -339,7 +339,6 @@
     <div class="bg-glow" aria-hidden="true"></div>
     <div class="hero" id="hero">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span> AI 短剧 / 漫剧创作桌面软件 · 正式版 V2.1.1</span>
         <h1>一块画布，<br><span class="gradient-text">从文字到成片</span></h1>
         <p class="lead">把剧本、分镜、角色、场景、配音与后期整合在同一张画布上。68 套创作模板、130 套视觉风格，让创意直接落地成片。</p>
         <div class="hero-actions">
@@ -537,16 +536,17 @@
     <section id="download">
       <div class="eyebrow">09 / Download</div>
       <h2>下载蓝精灵画布</h2>
-      <p class="sec-desc">Windows x64 桌面客户端，下载安装后可在软件内「版本更新」一键升级。</p>
+      <p class="sec-desc">选择适合你的平台，下载安装；自动获取 GitHub 最新版本。</p>
       <div class="dl-panel">
-        <div class="dl-head"><strong>蓝精灵画布 V2.1.1</strong><span class="dl-ver">正式版 · Windows x64</span></div>
-        <p class="dl-desc">安装包约 256 MB · 官方服务器直下，支持断点续传</p>
-        <div class="dl-row">
-          <a class="btn btn-primary btn-lg" href="http://43.143.54.82/czfcanvas/smurfs-canvas-v2.1.1.exe" target="_blank" rel="noopener">⬇ 官方高速下载（V2.1.1）</a>
-          <a class="btn btn-secondary btn-lg" href="http://43.143.54.82/download" target="_blank" rel="noopener">备用地址（自动最新版）</a>
-          <a class="btn btn-secondary btn-lg" href="https://github.com/chuzifeng/smurfs-canvas/releases" target="_blank" rel="noopener">历史版本 ↗</a>
+        <div class="dl-head"><strong>Windows</strong><span class="dl-ver">x64 · 安装包 · 多源任选</span></div>
+        <p class="dl-desc" id="dlVersionTip">正在获取最新版本…</p>
+        <div class="dl-row" id="dlSources">
+          <a class="btn btn-primary btn-lg" id="dlWindows" href="https://v4.gh-proxy.org/https://github.com/chuzifeng/smurfs-canvas/releases/download/v2.1.1/smurfs-canvas-v2.1.1.exe" target="_blank" rel="noopener">主站下载</a>
+          <a class="btn btn-secondary btn-lg" href="https://ghfast.top/https://github.com/chuzifeng/smurfs-canvas/releases/download/v2.1.1/smurfs-canvas-v2.1.1.exe" target="_blank" rel="noopener">备用地址1</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/chuzifeng/smurfs-canvas/releases/download/v2.1.1/smurfs-canvas-v2.1.1.exe" target="_blank" rel="noopener">备用地址2</a>
         </div>
         <div class="dl-meta">
+          某个源打不开或太慢？换其他源试试。<br>
           文件：<code>smurfs-canvas-v2.1.1.exe</code> · 256 MB（267,534,852 字节）<br>
           SHA512：<code>DMX9Rn3OV0OlaEmG5a2ZMMK7Sf5iDQVEK5loLEgPbgk5If2so/4p0RhVOemhWi0WWsc6yweX9A6ApNLfTJCbKQ==</code><br>
           商务咨询：<a href="mailto:help@zfwork.ltd">help@zfwork.ltd</a> · 软件内「联系我们」可扫码添加微信 · 完整功能说明见 <a href="manual.html">使用教程</a>
@@ -608,6 +608,35 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    // 下载始终指向 GitHub 最新版本（Release API 动态读取；失败则保留静态兜底链接）
+    (function () {
+      var api = 'https://api.github.com/repos/chuzifeng/smurfs-canvas/releases/latest';
+      fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (d) {
+          var tag = d.tag_name || '';
+          var asset = (d.assets || []).find(function (a) { return /\.exe$/i.test(a.name); });
+          if (!tag || !asset) return;
+          var ver = tag.replace(/^v/, '');
+          var gh = 'https://github.com/chuzifeng/smurfs-canvas/releases/download/' + tag + '/' + asset.name;
+          var srcs = [
+            { n: '主站下载', u: 'https://v4.gh-proxy.org/' + gh, primary: true },
+            { n: '备用地址1', u: 'https://ghfast.top/' + gh, primary: false },
+            { n: '备用地址2', u: gh, primary: false }
+          ];
+          var box = document.getElementById('dlSources');
+          if (box) box.innerHTML = srcs.map(function (s) {
+            return '<a class="btn btn-lg ' + (s.primary ? 'btn-primary' : 'btn-secondary') + '" href="' + s.u + '" target="_blank" rel="noopener">' + s.n + '</a>';
+          }).join('');
+          var tip = document.getElementById('dlVersionTip');
+          if (tip) tip.textContent = '当前版本 v' + ver + ' · 主站下载 + 2 个备用地址，打不开就换下一个 · 始终为最新版';
+        })
+        .catch(function () {
+          var tip = document.getElementById('dlVersionTip');
+          if (tip) tip.textContent = '主站下载 + 2 个备用地址，打不开就换下一个 · 当前 v2.1.1';
+        });
+    })();
   })();
 </script>
 </body>
