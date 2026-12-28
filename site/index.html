@@ -1,362 +1,613 @@
 <!DOCTYPE html>
-<!-- 官网入口：hb.zfwork.ltd；使用教程：manual.html -->
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="蓝精灵画布 —— 一块画布，从文字到成片。AI 短剧 / 漫剧创作桌面软件，本地运行，授权使用。">
-<title>蓝精灵画布 · 从文字到成片</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="蓝精灵画布 —— 一块画布，从文字到成片。AI 短剧 / 漫剧创作桌面软件，68 套创作模板、130 套视觉风格、云 GPU 生成，本地运行，授权使用。">
+<title>蓝精灵画布 · 从文字到成片 | 官方网站</title>
 <style>
-:root{
-  --bg:#0a0d18; --bg2:#0f1424; --card:#151b2f; --card2:#1b2240;
-  --fg:#f2f5ff; --muted:#9aa4c4; --line:rgba(140,160,220,.14);
-  --blue:#5b8cff; --purple:#9b6bff; --cyan:#31d8e8;
-  --grad:linear-gradient(120deg,#5b8cff 0%,#9b6bff 55%,#31d8e8 100%);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg); color:var(--fg); line-height:1.7; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  :root, :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #ececef;
+    --text: #1d1d1f;
+    --text-2: #6e6e73;
+    --text-3: #8e8e93;
+    --line: rgba(60, 60, 67, .12);
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, .10);
+    --green: #1a7f37;
+    --amber: #a15c00;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,.16);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #08080a;
+    --surface: #161618;
+    --surface-2: #202023;
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --text-3: #8e8e93;
+    --line: rgba(255, 255, 255, .10);
+    --accent: #0a84ff;
+    --accent-soft: rgba(10, 132, 255, .14);
+    --green: #30d158;
+    --amber: #ff9f0a;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 28px rgba(0,0,0,.35);
+    --shadow-lg: 0 24px 70px rgba(0,0,0,.6);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+    transition: background .25s ease, color .25s ease;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
 
-/* 背景光晕 */
-.bg-glow{position:absolute;top:0;left:0;right:0;height:820px;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(680px 380px at 18% 12%,rgba(91,140,255,.18),transparent 70%),
-    radial-gradient(600px 400px at 82% 8%,rgba(155,107,255,.16),transparent 70%),
-    radial-gradient(500px 300px at 55% 40%,rgba(49,216,232,.07),transparent 70%);
-}
+  /* 顶栏 */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1220px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+  }
+  .brand small { color: var(--text-3); font-weight: 500; font-size: 12px; margin-left: 2px; }
+  .topnav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+  .topnav a {
+    color: var(--text-2); font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    transition: background .18s, color .18s;
+  }
+  .topnav a:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+  .theme-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text-2);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    transition: transform .2s, background .2s;
+  }
+  .theme-btn:hover { transform: scale(1.06); color: var(--text); }
 
-/* 导航 */
-.nav{position:sticky;top:0;z-index:50;background:rgba(10,13,24,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-weight:800;font-size:19px;letter-spacing:.3px;display:flex;align-items:center;gap:9px}
-.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--grad);font-size:16px;color:#fff}
-.nav-links{display:flex;gap:30px;color:var(--muted);font-size:14px;font-weight:500}
-.nav-links a{transition:color .2s}
-.nav-links a:hover{color:var(--fg)}
-.nav-toggle{display:none;background:none;border:0;color:var(--fg);font-size:22px;cursor:pointer}
+  /* 布局 */
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px 100px; display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 48px; }
+  .side { position: sticky; top: 84px; align-self: start; padding-top: 56px; }
+  .side-title { font-size: 11px; font-weight: 650; color: var(--text-3); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px 12px; }
+  .side a {
+    display: block; padding: 7px 12px; border-radius: 9px; font-size: 13px; color: var(--text-2);
+    border-left: 2px solid transparent; transition: all .18s;
+  }
+  .side a:hover, .side a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+  .side a.active { border-left-color: var(--accent); font-weight: 600; }
+  main { min-width: 0; }
 
-/* 按钮 */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;font-weight:650;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-sm{padding:9px 18px;font-size:13px}
-.btn-lg{padding:15px 28px;font-size:16px}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(91,140,255,.3)}
-.btn-primary:hover{box-shadow:0 12px 36px rgba(91,140,255,.45)}
-.btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--fg)}
-.btn-ghost:hover{background:rgba(255,255,255,.09)}
+  /* Hero */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-size: clamp(38px, 6vw, 62px); line-height: 1.12; letter-spacing: -.035em;
+    margin: 22px 0 14px; font-weight: 720;
+  }
+  .hero p.lead { font-size: 18px; color: var(--text-2); max-width: 620px; margin: 0 auto 30px; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    border: 1px solid transparent; cursor: pointer; transition: transform .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 52px;
+  }
+  .stat {
+    background: var(--surface); border-radius: 18px; padding: 20px 16px; box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; font-weight: 700; }
+  .stat span { font-size: 12px; color: var(--text-2); }
 
-/* Hero */
-.hero{padding:88px 0 70px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:100px;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.25);color:#bcd0ff;font-size:13px;font-weight:600}
-.pill-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.hero h1{font-size:60px;line-height:1.14;font-weight:850;letter-spacing:-1.5px;margin:22px 0 20px}
-.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:30px;line-height:1.8}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.hero-note{margin-top:22px;font-size:13px;color:var(--muted);letter-spacing:.3px}
+  /* 章节 */
+  section { padding: 56px 0 12px; scroll-margin-top: 80px; }
+  .eyebrow { font-size: 12px; font-weight: 650; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.025em; margin: 8px 0 10px; font-weight: 700; }
+  h3 { font-size: 19px; letter-spacing: -.01em; margin: 32px 0 10px; font-weight: 650; }
+  .sec-desc { color: var(--text-2); font-size: 15px; margin: 0 0 26px; max-width: 760px; }
 
-/* 产品界面预览（纯 CSS） */
-.hero-visual{position:relative}
-.app-window{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.02) inset;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg)}
-.app-titlebar{height:38px;background:#1a2138;display:flex;align-items:center;padding:0 14px;gap:12px;border-bottom:1px solid var(--line)}
-.dots{display:flex;gap:6px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#3a4568}
-.dots i:nth-child(1){background:#ff6b6b}.dots i:nth-child(2){background:#ffc93c}.dots i:nth-child(3){background:#3ddc84}
-.app-title{font-size:12px;color:var(--muted);margin:auto}
-.app-title-spacer{width:52px}
-.app-body{display:flex;height:340px}
-.app-sidebar{width:52px;background:#121830;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:18px}
-.side-logo{color:#fff;font-size:18px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--grad)}
-.side-item{color:#5c688c;font-size:19px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px}
-.side-item.active{color:#fff;background:rgba(91,140,255,.2)}
-.app-canvas{flex:1;padding:16px;background:#0e1326}
-.canvas-head{display:flex;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-.canvas-tab{font-size:12px;color:#5c688c;padding-bottom:6px}
-.canvas-tab.active{color:#fff;border-bottom:2px solid var(--blue)}
-.canvas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.story-card{background:#161d34;border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative}
-.thumb{height:74px}
-.t1{background:linear-gradient(135deg,#3b5bdb,#7048e8)}
-.t2{background:linear-gradient(135deg,#0b7285,#12b886)}
-.t3{background:linear-gradient(135deg,#c2255c,#e8590c)}
-.shot-label{display:block;font-size:11px;color:var(--muted);padding:7px 10px}
-.story-card.add{display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;gap:2px;min-height:103px}
-.plus{font-size:24px;color:var(--muted)}
-.float-chip{position:absolute;background:rgba(21,27,47,.9);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
-.chip-1{top:-18px;right:-14px}
-.chip-2{bottom:24px;left:-26px}
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .card {
+    background: var(--surface); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+    transition: transform .22s ease;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .ico {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-bottom: 14px; font-size: 18px; font-weight: 700;
+  }
+  .card h4 { margin: 0 0 6px; font-size: 16px; font-weight: 650; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--text-2); }
 
-/* 通用 section */
-section{padding:84px 0}
-.section-head{text-align:center;max-width:640px;margin:0 auto 50px}
-.eyebrow{display:block;font-size:13px;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
-.section-head h2{font-size:38px;font-weight:800;letter-spacing:-.5px;margin-bottom:14px}
-.section-head p{color:var(--muted);font-size:16px}
+  /* 截图 */
+  figure { margin: 26px 0 0; }
+  .shot {
+    border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line); cursor: zoom-in; position: relative;
+  }
+  .shot img { width: 100%; height: auto; transition: transform .35s ease; }
+  .shot:hover img { transform: scale(1.006); }
+  .shot .zoom-hint {
+    position: absolute; right: 14px; bottom: 14px; padding: 5px 11px; border-radius: 999px;
+    background: rgba(0,0,0,.68); color: #fff; font-size: 11px; pointer-events: none;
+  }
+  figcaption { font-size: 12.5px; color: var(--text-3); margin-top: 10px; text-align: center; }
 
-/* 功能 */
-.features{background:var(--bg2)}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:transform .2s,border-color .2s,background .2s}
-.feature-card:hover{transform:translateY(-5px);border-color:rgba(91,140,255,.4);background:var(--card2)}
-.feature-icon{font-size:30px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:rgba(91,140,255,.12);margin-bottom:18px}
-.feature-card h3{font-size:19px;margin-bottom:9px}
-.feature-card p{color:var(--muted);font-size:14px;line-height:1.75}
+  /* 标签与列表 */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .tag {
+    font-size: 12.5px; padding: 5px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text-2);
+  }
+  .tag.hi { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  ul.clean { margin: 10px 0 0; padding-left: 20px; color: var(--text-2); font-size: 14px; }
+  ul.clean li { margin-bottom: 6px; }
+  ul.clean b { color: var(--text); font-weight: 600; }
 
-/* 流程 */
-.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
-.flow-step{text-align:center;padding:28px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.step-num{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--grad);font-weight:800;font-size:16px;margin-bottom:16px;color:#fff}
-.flow-step h3{font-size:17px;margin-bottom:6px}
-.flow-step p{font-size:13px;color:var(--muted)}
+  /* 流程 */
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-top: 20px; }
+  .step { background: var(--surface); border-radius: 14px; padding: 16px 14px; box-shadow: var(--shadow); }
+  .step .n { font-size: 11px; font-weight: 700; color: var(--accent); }
+  .step b { display: block; margin: 5px 0 4px; font-size: 14px; }
+  .step span { font-size: 12px; color: var(--text-2); }
 
-/* 下载 */
-.download{background:var(--bg2);border-top:1px solid var(--line)}
-.download-inner{text-align:center}
-.download-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:420px;margin:0 auto}
-.dl-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:32px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s}
-.dl-card.primary{border-color:rgba(91,140,255,.5);background:linear-gradient(160deg,rgba(91,140,255,.14),rgba(155,107,255,.08));box-shadow:0 12px 40px rgba(91,140,255,.12)}
-.dl-card.primary:hover{transform:translateY(-5px);border-color:var(--blue)}
-.dl-icon{font-size:38px;margin-bottom:6px}
-.dl-card strong{font-size:20px}
-.dl-sub{font-size:13px;color:var(--muted)}
-.dl-btn{display:inline-block;margin-top:14px;padding:9px 20px;border-radius:9px;font-size:14px;font-weight:650;background:var(--grad);color:#fff}
-.dl-card.soon{opacity:.62}
-.dl-card.soon .dl-btn{background:rgba(255,255,255,.07);color:var(--muted)}
-.download-tip{margin-top:26px;font-size:13px;color:var(--muted)}
-.dl-sources{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;max-width:340px}
-.dl-sources .dl-btn{margin-top:0;padding:9px 14px;font-size:13px}
-.dl-sources .dl-btn.alt{background:rgba(255,255,255,.09);color:#dbe4ff;border:1px solid rgba(91,140,255,.28)}
-.download-tip code{background:rgba(91,140,255,.14);padding:2px 8px;border-radius:5px;color:#bcd0ff;font-size:12px}
+  /* 价格表 */
+  .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+  .plan { background: var(--surface); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+  .plan .plan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .plan h4 { margin: 0; font-size: 16px; }
+  .plan .sub { font-size: 12px; color: var(--text-2); margin: 3px 0 12px; }
+  .plan .amount { font-size: 30px; font-weight: 720; letter-spacing: -.02em; line-height: 1.1; }
+  .plan .amount small { font-size: 13px; font-weight: 500; color: var(--text-2); }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--amber); color: #fff; font-weight: 600; }
+  .plan ul { list-style: none; padding: 0; margin: 16px 0 0; font-size: 12.5px; color: var(--text-2); }
+  .plan ul li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .plan ul li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  .group-label { font-size: 13px; font-weight: 650; color: var(--text-2); margin: 28px 0 0; letter-spacing: .02em; }
+  .note { font-size: 12.5px; color: var(--text-3); margin-top: 16px; }
 
-/* 页脚 */
-.footer{border-top:1px solid var(--line);padding:34px 0}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.footer-brand{display:flex;align-items:center;gap:9px;font-weight:700}
-.footer-year{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
-.footer-links{display:flex;gap:24px;color:var(--muted);font-size:14px}
-.footer-links a:hover{color:var(--fg)}
+  /* FAQ */
+  details {
+    background: var(--surface); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; box-shadow: var(--shadow);
+  }
+  details summary { cursor: pointer; font-weight: 600; font-size: 14.5px; }
+  details p { color: var(--text-2); font-size: 13.5px; margin: 10px 0 0; }
 
-/* 响应式 */
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero h1{font-size:46px}
-  .feature-grid{grid-template-columns:repeat(2,1fr)}
-  .flow-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:640px){
-  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#0f1424;border-bottom:1px solid var(--line);padding:10px 24px}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:12px 0}
-  .nav-toggle{display:block}
-  .nav-cta{display:none}
-  .hero{padding:56px 0 48px}
-  .hero h1{font-size:38px}
-  .lead{font-size:16px}
-  .btn-lg{padding:13px 20px;font-size:15px}
-  section{padding:58px 0}
-  .section-head h2{font-size:29px}
-  .feature-grid,.flow-grid,.download-grid{grid-template-columns:1fr}
-  .app-body{height:280px}
-  .chip-2{left:-8px}
-}
+  footer {
+    margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--text-3);
+  }
+
+  /* 灯箱 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88);
+    display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
+  .lightbox .close {
+    position: absolute; top: 20px; right: 24px; color: #fff; font-size: 30px; line-height: 1; cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .wrap { grid-template-columns: 1fr; gap: 0; }
+    .side { display: none; }
+    .grid-3, .price-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px) {
+    .topnav { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .grid-2, .price-grid, .steps { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 28px; }
+    section { padding: 40px 0 8px; }
+  }
+  @media print {
+    .topbar, .side, .hero-actions, .lightbox { display: none !important; }
+    .wrap { display: block; max-width: none; padding: 0; }
+    .card, .plan, .step, .stat, figure { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  }
+
+  /* ===== 官网品牌视觉（沿用原官网蓝紫青渐变） ===== */
+  :root, :root[data-theme="light"] {
+    --blue:#5b8cff; --purple:#9b6bff; --cyan:#31d8e8;
+    --grad:linear-gradient(120deg,#5b8cff 0%,#9b6bff 55%,#31d8e8 100%);
+  }
+  :root[data-theme="dark"] {
+    --blue:#7aa2ff; --purple:#b48aff; --cyan:#4de4f2;
+    --grad:linear-gradient(120deg,#5b8cff 0%,#9b6bff 55%,#31d8e8 100%);
+  }
+  body { position: relative; overflow-x: hidden; }
+  .bg-glow { position: fixed; inset: 0 0 auto 0; height: 900px; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(680px 380px at 16% 12%, rgba(91,140,255,.20), transparent 70%),
+      radial-gradient(600px 400px at 84% 8%, rgba(155,107,255,.18), transparent 70%),
+      radial-gradient(520px 320px at 52% 38%, rgba(49,216,232,.08), transparent 70%);
+  }
+  .brand-mark { background: var(--grad); box-shadow: 0 4px 16px rgba(91,140,255,.35); }
+  .gradient-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 6px 24px rgba(91,140,255,.28); }
+  .btn-lg { padding: 14px 28px; font-size: 15px; }
+  .topnav a.nav-download { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+
+  /* 官网 Hero：左文案右实机截图 */
+  .hero { text-align: left; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+    gap: 44px; align-items: center; padding: 64px 0 40px; }
+  .hero-copy h1 { font-size: clamp(36px, 5vw, 58px); margin: 20px 0 16px; }
+  .hero-copy p.lead { margin: 0 0 26px; max-width: 560px; font-size: 16.5px; }
+  .hero-actions { justify-content: flex-start; }
+  .hero-visual .shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 28px 80px rgba(0,0,0,.32); background: var(--surface); }
+  .hero-visual .shot img { width: 100%; height: auto; }
+  .hero-visual figcaption { text-align: center; font-size: 12px; color: var(--text-3); margin-top: 10px; }
+  .hero .stats { margin-top: 34px; gap: 10px; }
+  .hero .stat { padding: 14px 10px; border-radius: 14px; }
+  .hero .stat b { font-size: 22px; }
+
+  /* 下载区 */
+  .dl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 32px; box-shadow: var(--shadow-lg); margin-top: 22px; }
+  .dl-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .dl-head strong { font-size: 22px; letter-spacing: -.02em; }
+  .dl-ver { font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); }
+  .dl-desc { color: var(--text-2); font-size: 14px; margin: 0 0 22px; }
+  .dl-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .dl-meta { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--text-3); line-height: 1.8; word-break: break-all; }
+  .dl-meta code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-copy p.lead { margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 640px) {
+    .topnav { display: flex; overflow-x: auto; flex-wrap: nowrap; max-width: 100%;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; order: 3; width: 100%; }
+    .topnav::-webkit-scrollbar { display: none; }
+    .topbar-inner { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+    .topnav a { white-space: nowrap; }
+    .dl-panel { padding: 22px; }
+  }
 
 </style>
 </head>
 <body>
 
-<!-- 背景光晕 -->
-<div class="bg-glow" aria-hidden="true"></div>
-
-<!-- 导航 -->
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">✦</span> 蓝精灵画布</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#features">功能</a>
-      <a href="#flow">创作流程</a>
-      <a href="#download">下载</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">✦</span>蓝精灵画布 <small>V2.1.1</small></a>
+    <nav class="topnav">
+      <a href="#overview">产品概览</a>
+      <a href="#workspace">界面导览</a>
+      <a href="#templates">创作模板</a>
+      <a href="#styles">视觉风格</a>
+      <a href="#pricing">授权套餐</a>
+      <a href="#download">下载软件</a>
       <a href="manual.html">使用教程</a>
     </nav>
-    <a class="btn btn-sm btn-primary nav-cta" href="#download">下载软件</a>
-    <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    <a class="btn btn-primary nav-download" href="#download">⬇ 立即下载</a>
+    <button class="theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
   </div>
 </header>
 
-<main>
-<!-- Hero -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="pill"><span class="pill-dot"></span> AI 短剧 / 漫剧创作桌面软件</span>
-      <h1>一块画布，<br><span class="gradient-text">从文字到成片</span></h1>
-      <p class="lead">把脑海里的故事变成画面。写剧本、分镜、出图、成片——在一块画布上完成，创作不假手于云端。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="#download">⬇ 下载 Windows 版</a>
-        <a class="btn btn-ghost btn-lg" href="#features">了解功能 →</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="app-window">
-        <div class="app-titlebar">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="app-title">蓝精灵画布</span>
-          <span class="app-title-spacer"></span>
+<div class="wrap" id="top">
+  <aside class="side">
+    <p class="side-title">目录</p>
+    <a href="#overview">产品概览</a>
+    <a href="#workspace">主界面导览</a>
+    <a href="#templates">创作模板库</a>
+    <a href="#styles">视觉风格库</a>
+    <a href="#assistant">蓝精灵助手</a>
+    <a href="#flow">创作流程</a>
+    <a href="#cloud">云 GPU 与算力</a>
+    <a href="#pricing">授权与套餐</a>
+    <a href="#download">下载软件</a>
+    <a href="#faq">常见问题</a>
+  </aside>
+
+  <main>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="hero" id="hero">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> AI 短剧 / 漫剧创作桌面软件 · 正式版 V2.1.1</span>
+        <h1>一块画布，<br><span class="gradient-text">从文字到成片</span></h1>
+        <p class="lead">把剧本、分镜、角色、场景、配音与后期整合在同一张画布上。68 套创作模板、130 套视觉风格，让创意直接落地成片。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#download">⬇ 下载 Windows 版</a>
+          <a class="btn btn-secondary btn-lg" href="#pricing">查看授权套餐</a>
+          <a class="btn btn-secondary btn-lg" href="manual.html">使用教程 ↗</a>
         </div>
-        <div class="app-body">
-          <aside class="app-sidebar">
-            <span class="side-logo">✦</span>
-            <span class="side-item active">▦</span>
-            <span class="side-item">▤</span>
-            <span class="side-item">◈</span>
-            <span class="side-item">⚙</span>
-          </aside>
-          <div class="app-canvas">
-            <div class="canvas-head"><span class="canvas-tab active">分镜画布</span><span class="canvas-tab">角色资产</span><span class="canvas-tab">场景</span></div>
-            <div class="canvas-grid">
-              <div class="story-card"><div class="thumb t1"></div><span class="shot-label">镜头 01</span></div>
-              <div class="story-card"><div class="thumb t2"></div><span class="shot-label">镜头 02</span></div>
-              <div class="story-card"><div class="thumb t3"></div><span class="shot-label">镜头 03</span></div>
-              <div class="story-card add"><span class="plus">＋</span><span class="shot-label">添加镜头</span></div>
-            </div>
-          </div>
+        <div class="stats">
+          <div class="stat"><b>68 套</b><span>创作模板</span></div>
+          <div class="stat"><b>130 套</b><span>视觉风格</span></div>
+          <div class="stat"><b>54 个</b><span>内置音色参考</span></div>
+          <div class="stat"><b>云 GPU</b><span>算力生成</span></div>
         </div>
       </div>
-      <div class="float-chip chip-1">🎬 一键成片</div>
-      <div class="float-chip chip-2">🎨 AI 出图</div>
+      <div class="hero-visual">
+        <figure>
+          <div class="shot"><img src="product-assets/overview.jpg" alt="蓝精灵画布主界面与创作模板弹窗"><span class="zoom-hint">点击放大</span></div>
+          <figcaption>蓝精灵画布 V2.1.1 · 主界面与创作模板</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- 功能 -->
-<section class="features" id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">核心能力</span>
-      <h2>从灵感到成片，一站完成</h2>
-      <p>为 AI 短剧、漫剧创作者打造的一体化工作台</p>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-icon">✍️</div>
-        <h3>剧本到分镜</h3>
-        <p>把文字剧本拆解成可视化分镜，故事节奏一目了然。</p>
+    <section id="overview">
+      <div class="eyebrow">01 / Overview</div>
+      <h2>产品概览</h2>
+      <p class="sec-desc">把复杂的多模型、多环节制作流程收敛到一个工作台，从文字创意到完整项目导出，全程可视化、可回溯、可复用。</p>
+      <div class="grid grid-3">
+        <div class="card"><div class="ico">✦</div><h4>节点式创作画布</h4><p>图片、视频、音频、文本与脚本以节点连接，拖拽编排，随时调整分支与素材，所见即所得。</p></div>
+        <div class="card"><div class="ico">▤</div><h4>开箱即用的模板</h4><p>68 套创作模板覆盖短剧、分镜、电商、广告与翻新，一键载入完整流程，也可自定义保存复用。</p></div>
+        <div class="card"><div class="ico">◈</div><h4>统一的视觉风格</h4><p>130 套视觉风格支持按剧情与需求自动识别画风，让角色、场景与镜头保持一致的美学基调。</p></div>
+        <div class="card"><div class="ico">☁</div><h4>云 GPU 生成</h4><p>内置云 GPU 生成入口与任务队列，无需本地高配显卡，提交任务后集中查看进度与结果。</p></div>
+        <div class="card"><div class="ico">♬</div><h4>音色与配音</h4><p>内置多角色、多引擎音色参考音频，配合音频节点完成旁白、对白与配音制作。</p></div>
+        <div class="card"><div class="ico">⚙</div><h4>完整设置与扩展</h4><p>提供界面/常规/生成配置、模型配置、任务记录、技能与插件、MCP、微信机器人与智能体设置。</p></div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">🖼️</div>
-        <h3>AI 智能出图</h3>
-        <p>角色、场景、关键帧一站式生成，风格统一不跑偏。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🎬</div>
-        <h3>图生视频</h3>
-        <p>关键帧一键生成动态镜头，静态画面动起来。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🧩</div>
-        <h3>画布式编排</h3>
-        <p>像搭积木一样组织镜头，拖拽调整、自由串联。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔒</div>
-        <h3>本地运行</h3>
-        <p>数据留在自己的电脑，创作过程不上传云端。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔑</div>
-        <h3>本地授权</h3>
-        <p>使用激活码解锁功能，授权信息保存在本机。</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- 创作流程 -->
-<section class="flow" id="flow">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">创作流程</span>
-      <h2>四步，把故事变成作品</h2>
-    </div>
-    <div class="flow-grid">
-      <div class="flow-step"><span class="step-num">01</span><h3>写剧本</h3><p>输入你的故事文本</p></div>
-      <div class="flow-step"><span class="step-num">02</span><h3>拆分镜</h3><p>生成可视化镜头序列</p></div>
-      <div class="flow-step"><span class="step-num">03</span><h3>出画面</h3><p>AI 生成角色与场景图</p></div>
-      <div class="flow-step"><span class="step-num">04</span><h3>成片</h3><p>合成镜头导出视频</p></div>
-    </div>
-  </div>
-</section>
+    <section id="workspace">
+      <div class="eyebrow">02 / Workspace</div>
+      <h2>主界面导览</h2>
+      <p class="sec-desc">顶部为工作流导航与状态栏，中央是节点画布，右侧为「蓝精灵」AI 助手，底部提供风格、画面比例与剪辑等快捷控制。</p>
+      <figure>
+        <div class="shot"><img src="product-assets/overview.jpg" alt="蓝精灵画布主界面与创作模板弹窗"><span class="zoom-hint">点击放大</span></div>
+        <figcaption>主界面：顶部导航、中央画布、右侧 AI 助手，以及模板选择弹窗</figcaption>
+      </figure>
+      <h3>界面主要区域</h3>
+      <ul class="clean">
+        <li><b>顶部导航</b>：首页、测试、画布、云 GPU 生成、任务队列与在线状态，随时切换工作场景。</li>
+        <li><b>中央画布</b>：以节点方式组织素材与生成步骤，支持添加图片、视频和文档作为节点输入。</li>
+        <li><b>右侧蓝精灵助手</b>：用自然语言描述想法，提供「模板分享」「制作短视频」「续写故事」等快捷入口。</li>
+        <li><b>底部控制条</b>：快速设定音模板、视觉风格、画面比例、画幅与剪辑参数。</li>
+      </ul>
+    </section>
 
-<!-- 下载 -->
-<section class="download" id="download">
-  <div class="wrap download-inner">
-    <div class="section-head">
-      <span class="eyebrow">立即开始</span>
+    <section id="templates">
+      <div class="eyebrow">03 / Templates</div>
+      <h2>创作模板库 · 68 套</h2>
+      <p class="sec-desc">按创作目标分类的整套工作流预设。输入关键词即可搜索，回车快速应用；支持「默认分级」「全部先计划」「直接执行」三种执行方式。</p>
+      <div class="tags">
+        <span class="tag hi">全部</span><span class="tag">影视与短剧</span><span class="tag">角色与镜头</span>
+        <span class="tag">电商与商业</span><span class="tag">设计与封面</span><span class="tag">音频与数字人</span><span class="tag">后期与翻新</span>
+      </div>
+      <figure>
+        <div class="shot"><img src="product-assets/templates.jpg" alt="68 套创作模板库与分类"><span class="zoom-hint">点击放大</span></div>
+        <figcaption>创作模板库：分类浏览、关键词搜索与预设卡片</figcaption>
+      </figure>
+      <h3>典型模板示例</h3>
+      <div class="grid grid-2">
+        <div class="card"><h4>AI 故事分镜</h4><p>文字剧本自动拆分为分镜，输出镜头提示与画面构图。</p></div>
+        <div class="card"><h4>短剧单集全流程</h4><p>剧本、制片、分镜、成片一站完成，适合短剧快速出片。</p></div>
+        <div class="card"><h4>漫剧动态漫</h4><p>一次式分镜设定，动态分镜与漫剧风格成片。</p></div>
+        <div class="card"><h4>电商商品场景大片</h4><p>根据商品 Logo 与原型直出商业摄影级场景图。</p></div>
+        <div class="card"><h4>产品卖点快剪广告</h4><p>3 秒钩子、核心卖点演示与品牌英雄镜头收束成片。</p></div>
+        <div class="card"><h4>电影预告片快剪</h4><p>强悬念钩子、高对比影调与字幕收尾。</p></div>
+      </div>
+      <ul class="clean">
+        <li><b>自动（不用固定模板）</b>：由 AI 助手根据当前需求自由规划流程，适合探索性创作。</li>
+        <li><b>先计划</b>：先生成执行计划再逐步推进，便于人工审核每一步。</li>
+        <li><b>直接执行</b>：选定模板后立即按预设跑通，适合标准化批量制作。</li>
+      </ul>
+    </section>
+
+    <section id="styles">
+      <div class="eyebrow">04 / Visual Styles</div>
+      <h2>视觉风格库 · 130 套</h2>
+      <p class="sec-desc">从写实摄影到国风水墨、从赛博朋克到吉卜力手绘，覆盖主流影像与美术风格；选择「自动」即可由 AI 按剧情与需求识别画风。</p>
+      <div class="tags">
+        <span class="tag hi">自动（按剧情与需求识别画风）</span><span class="tag">写实与商业</span><span class="tag">电影肌理</span>
+        <span class="tag">动漫与漫剧</span><span class="tag">国风东方</span><span class="tag">传统绘画</span><span class="tag">手工与材质</span>
+        <span class="tag">3D 与潮玩</span><span class="tag">科幻与设计</span>
+      </div>
+      <figure>
+        <div class="shot"><img src="product-assets/styles.jpg" alt="130 套视觉风格库"><span class="zoom-hint">点击放大</span></div>
+        <figcaption>视觉风格库：支持搜索、自定义风格与分类筛选</figcaption>
+      </figure>
+      <h3>代表风格</h3>
+      <div class="tags">
+        <span class="tag">写实摄影</span><span class="tag">电影 / 影视剧照</span><span class="tag">日系动画插画</span>
+        <span class="tag">美式漫画</span><span class="tag">3D 写实</span><span class="tag">国风水墨</span>
+        <span class="tag">赛博朋克</span><span class="tag">复古胶片</span><span class="tag">极简平面</span>
+        <span class="tag">产品商业摄影</span><span class="tag">吉卜力手绘动画</span><span class="tag">水彩手绘</span>
+        <span class="tag">油画</span><span class="tag">像素艺术</span>
+      </div>
+    </section>
+
+    <section id="assistant">
+      <div class="eyebrow">05 / Assistant</div>
+      <h2>蓝精灵 AI 助手</h2>
+      <p class="sec-desc">在右侧对话区直接说出想法，助手会把输入拆成节点并接入画布，支持继续细化、补充参考素材与一键输出全向素材。</p>
+      <div class="grid grid-3">
+        <div class="card"><h4>自然语言起稿</h4><p>「聊聊天，你的故事、画面或镜头，让我们一起把想法落到画布上」——直接描述即可开始。</p></div>
+        <div class="card"><h4>快捷动作</h4><p>模板分享数、制作短视频、续写故事、总裁布局等常用动作一键触发。</p></div>
+        <div class="card"><h4>模型与参数可调</h4><p>对话区可选模型，并通过风格、画面比例、画幅与剪辑控制输出效果。</p></div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="eyebrow">06 / Workflow</div>
+      <h2>标准创作流程</h2>
+      <p class="sec-desc">无论从模板起步还是从一句话起步，都可以按下面的节奏稳步推进。</p>
+      <div class="steps">
+        <div class="step"><span class="n">STEP 01</span><b>提出想法</b><span>在助手区输入故事、画面或产品卖点</span></div>
+        <div class="step"><span class="n">STEP 02</span><b>选模板与风格</b><span>套用 68 套模板之一，并确定 130 套视觉风格</span></div>
+        <div class="step"><span class="n">STEP 03</span><b>规划分镜</b><span>生成角色、场景与分镜节点，必要时先审核计划</span></div>
+        <div class="step"><span class="n">STEP 04</span><b>生成素材</b><span>通过云 GPU 或本地能力出图、出视频、配音</span></div>
+        <div class="step"><span class="n">STEP 05</span><b>剪辑与导出</b><span>在画布中微调、拼接并导出完整项目与素材</span></div>
+      </div>
+    </section>
+
+    <section id="cloud">
+      <div class="eyebrow">07 / Cloud GPU</div>
+      <h2>云 GPU 与算力</h2>
+      <p class="sec-desc">不依赖本机显卡即可完成高负载生成。任务提交后进入「任务队列」，可在「云 GPU 管理」中查看资源与运行状态。</p>
+      <ul class="clean">
+        <li><b>任务队列</b>：集中查看等待中、进行中与已完成的生成任务，支持随时回看结果。</li>
+        <li><b>云 GPU 管理</b>：在设置中的「云 GPU」「云 GPU 管理」里管理算力与实例。</li>
+        <li><b>算力包干套餐</b>：3 天卡 / 周卡 / 月卡在有效期内无需另付算力费用，适合集中出片。</li>
+      </ul>
+    </section>
+
+    <section id="pricing">
+      <div class="eyebrow">08 / License &amp; Pricing</div>
+      <h2>授权与套餐</h2>
+      <p class="sec-desc">软件按设备授权使用，首次启动显示本机设备码。在「设置 → 授权」中可查看授权状态、激活时间、到期时间、激活码与设备码，并支持更换授权 key。</p>
+      <figure>
+        <div class="shot"><img src="product-assets/license.jpg" alt="授权页面与六张价格套餐卡"><span class="zoom-hint">点击放大</span></div>
+        <figcaption>设置 → 授权：三种订阅版本与三种算力包干套餐</figcaption>
+      </figure>
+
+      <p class="group-label">订阅版本 · 按周期续费</p>
+      <div class="price-grid">
+        <div class="plan">
+          <div class="plan-top"><h4>月付</h4></div>
+          <div class="sub">灵活月付，随时续订</div>
+          <div class="amount">¥68 <small>/ 月</small></div>
+          <ul><li>含基础版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li><li>插件市场专业版插件</li></ul>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><h4>季付</h4></div>
+          <div class="sub">季度订阅，更划算</div>
+          <div class="amount">¥188 <small>/ 季</small></div>
+          <ul><li>折合 ¥62.7 / 月</li><li>含基础版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li><li>插件市场专业版插件</li></ul>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><h4>年付</h4></div>
+          <div class="sub">年度订阅，最划算</div>
+          <div class="amount">¥688 <small>/ 年</small></div>
+          <ul><li>折合 ¥57.3 / 月 · 年 ¥1,288</li><li>含基础版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li><li>插件市场专业版插件</li></ul>
+        </div>
+      </div>
+
+      <p class="group-label">算力包干 · 有效期内无需另付算力费用</p>
+      <div class="price-grid">
+        <div class="plan">
+          <div class="plan-top"><h4>3 天卡</h4><span class="badge">算力包干</span></div>
+          <div class="sub">3 天 · 3 天有效</div>
+          <div class="amount">¥398 <small>/ 3 天</small></div>
+          <ul><li>算力包干，无需另付算力费用</li><li>含专业版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li></ul>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><h4>周卡</h4><span class="badge">算力包干</span></div>
+          <div class="sub">周卡 · 7 天有效</div>
+          <div class="amount">¥999 <small>/ 周</small></div>
+          <ul><li>算力包干，无需另付算力费用</li><li>含专业版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li></ul>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><h4>月卡</h4><span class="badge">算力包干</span></div>
+          <div class="sub">月卡 · 30 天有效</div>
+          <div class="amount">¥2,980 <small>/ 月</small></div>
+          <ul><li>算力包干，无需另付算力费用</li><li>含专业版全部能力</li><li>蓝星：提示词 AI 优化</li><li>AI 助手与 Agent 工具链不限次</li><li>MCP 对外工具不限次</li><li>完整项目导出 + 素材库导出</li></ul>
+        </div>
+      </div>
+      <p class="note">价格与权益以购买前确认的最终版本为准。联系商务可获取更多优惠：help@zfwork.ltd</p>
+    </section>
+
+    <section id="download">
+      <div class="eyebrow">09 / Download</div>
       <h2>下载蓝精灵画布</h2>
-      <p>选择适合你的平台，下载安装</p>
-    </div>
-    <div class="download-grid">
-      <div class="dl-card primary">
-        <span class="dl-icon">⊞</span>
-        <strong>Windows</strong>
-        <span class="dl-sub">x64 · 安装包 · 多源任选</span>
-        <div class="dl-sources" id="dlSources">
-          <a class="dl-btn" id="dlWindows" href="https://github.com/chuzifeng/smurfs-canvas/releases/latest" target="_blank" rel="noopener">主站下载</a>
+      <p class="sec-desc">Windows x64 桌面客户端，下载安装后可在软件内「版本更新」一键升级。</p>
+      <div class="dl-panel">
+        <div class="dl-head"><strong>蓝精灵画布 V2.1.1</strong><span class="dl-ver">正式版 · Windows x64</span></div>
+        <p class="dl-desc">安装包约 256 MB · 官方服务器直下，支持断点续传</p>
+        <div class="dl-row">
+          <a class="btn btn-primary btn-lg" href="http://43.143.54.82/czfcanvas/smurfs-canvas-v2.1.1.exe" target="_blank" rel="noopener">⬇ 官方高速下载（V2.1.1）</a>
+          <a class="btn btn-secondary btn-lg" href="http://43.143.54.82/download" target="_blank" rel="noopener">备用地址（自动最新版）</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/chuzifeng/smurfs-canvas/releases" target="_blank" rel="noopener">历史版本 ↗</a>
+        </div>
+        <div class="dl-meta">
+          文件：<code>smurfs-canvas-v2.1.1.exe</code> · 256 MB（267,534,852 字节）<br>
+          SHA512：<code>DMX9Rn3OV0OlaEmG5a2ZMMK7Sf5iDQVEK5loLEgPbgk5If2so/4p0RhVOemhWi0WWsc6yweX9A6ApNLfTJCbKQ==</code><br>
+          商务咨询：<a href="mailto:help@zfwork.ltd">help@zfwork.ltd</a> · 软件内「联系我们」可扫码添加微信 · 完整功能说明见 <a href="manual.html">使用教程</a>
         </div>
       </div>
-    </div>
-    <p class="download-tip" id="dlVersionTip">正在获取最新版本…</p>
-    <p class="download-tip" style="margin-top:10px">某个源打不开或太慢？换其他源试试：</p>
-  </div>
-</section>
-</main>
+    </section>
 
-<!-- 页脚 -->
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark">✦</span> 蓝精灵画布 <span class="footer-year">© 2026 子风工作室</span></div>
-    <div class="footer-links">
-      <a href="manual.html">使用教程</a>
-      <a href="#top">回到顶部 ↑</a>
-    </div>
-  </div>
-</footer>
+    <section id="faq">
+      <div class="eyebrow">10 / FAQ</div>
+      <h2>常见问题</h2>
+      <details><summary>首次启动如何激活？</summary><p>首次启动会显示激活卡片与本机设备码，把设备码发给商务获取激活码，在「设置 → 授权」中填入即可；也可先使用免费试用。</p></details>
+      <details><summary>更换电脑或重装系统后怎么办？</summary><p>在「设置 → 授权」中使用「更换授权 key」，凭设备码重新绑定；具体规则以商务确认为准。</p></details>
+      <details><summary>订阅版与算力包干卡有什么区别？</summary><p>订阅版按月/季/年提供软件能力与权益；算力包干卡在 3 天 / 7 天 / 30 天有效期内无需另付算力费用，适合集中批量生成。</p></details>
+      <details><summary>在哪里查看详细使用教程？</summary><p>点击软件顶部「帮助」，或访问 <a href="https://hb.zfwork.ltd/manual.html" target="_blank" rel="noopener">https://hb.zfwork.ltd/manual.html</a> 查看完整功能手册。</p></details>
+      <details><summary>如何联系商务或反馈问题？</summary><p>商务咨询：help@zfwork.ltd；软件内可通过「联系我们」扫码添加微信，或通过「帮助 → BUG 汇报」提交问题反馈。</p></details>
+    </section>
+
+    <footer>
+      <span>© 蓝精灵画布 V2.1.1 · 官方网站</span>
+      <span><a href="#download">下载软件</a> · <a href="manual.html">使用教程</a> · 商务咨询：<a href="mailto:help@zfwork.ltd">help@zfwork.ltd</a></span>
+    </footer>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox"><span class="close">×</span><img src="" alt=""></div>
 
 <script>
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  toggle && toggle.addEventListener('click', () => links.classList.toggle('open'));
+  (function () {
+    var btn = document.getElementById('themeBtn');
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('lsj-official-site-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+      else root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) {}
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('lsj-official-site-theme', next); } catch (e) {}
+    });
 
-  // 下载始终指向 GitHub 最新版本（Release API 动态读取；失败则保留下方静态兜底链接）
-  (function(){
-    var api='https://api.github.com/repos/chuzifeng/smurfs-canvas/releases/latest';
-    fetch(api,{headers:{'Accept':'application/vnd.github+json'}})
-      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .then(function(d){
-        var tag=d.tag_name||'';
-        var asset=(d.assets||[]).find(function(a){ return /\.exe$/i.test(a.name); });
-        if(!tag||!asset) return;
-        var ver=tag.replace(/^v/,'');
-        var gh='https://github.com/chuzifeng/smurfs-canvas/releases/download/'+tag+'/'+asset.name;
-        var srcs=[
-          {n:'主站下载',u:'https://v4.gh-proxy.org/'+gh,a:false},
-          {n:'备用地址1',u:'https://ghfast.top/'+gh,a:true},
-          {n:'备用地址2',u:gh,a:true}
-        ];
-        var box=document.getElementById('dlSources');
-        if(box) box.innerHTML=srcs.map(function(s){
-          return '<a class="dl-btn'+(s.a?' alt':'')+'" href="'+s.u+'" target="_blank" rel="noopener">'+s.n+'</a>';
-        }).join('');
-        var tip=document.getElementById('dlVersionTip');
-        if(tip) tip.innerHTML='当前版本 v'+ver+' · 主站下载 + 2 个备用地址，打不开就换下一个 · 始终为最新版';
-      })
-      .catch(function(){ /* 接口失败时保留静态兜底链接 */ });
+    var box = document.getElementById('lightbox');
+    var boxImg = box.querySelector('img');
+    document.querySelectorAll('.shot').forEach(function (el) {
+      el.addEventListener('click', function () {
+        boxImg.src = el.querySelector('img').getAttribute('src');
+        box.classList.add('open');
+      });
+    });
+    box.addEventListener('click', function () { box.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+
+    var links = Array.prototype.slice.call(document.querySelectorAll('.side a'));
+    var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    function onScroll() {
+      var pos = window.scrollY + 140, idx = 0;
+      targets.forEach(function (t, i) { if (t && t.offsetTop <= pos) idx = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   })();
 </script>
 </body>
